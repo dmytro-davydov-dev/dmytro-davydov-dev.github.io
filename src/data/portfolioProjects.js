@@ -6,6 +6,38 @@
 
 export const PORTFOLIO_PROJECTS = [
   {
+    slug: 'streaming-agent-console',
+    title: 'Streaming Agent Console',
+    tagline: 'Streaming transcript UI for an AI agent: incremental Markdown, reasoning, tool actions, and nested sub-agents.',
+    images: ['/media/portfolio/streaming-agent-console.png'],
+    deployedUrl: 'https://streaming-agent-console.vercel.app',
+    repoUrl: 'https://github.com/dmytro-davydov-dev/streaming-agent-console',
+    origin: null,
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'SSE', 'AI Agents', 'Vitest', 'Vercel', 'Render'],
+    description: [
+      'Streaming Agent Console is a transcript UI for an AI agent console that renders server-sent event streams incrementally: Markdown messages, collapsible reasoning, grouped tool actions, sub-agents nested to any depth, and table, file, and chart artifacts.',
+      'Under the React views sits a framework-free, unit-tested core: a decoder that narrows payloads and isolates unknown ones as in-place placeholders, a pure reducer that handles streaming deltas, final-frame supersession, scope-collision-safe message identity, and child events that arrive before their parent, and selectors that build action groups and recursive sub-agent trees with cycle protection.',
+      "It is built for unreliable networks. Partial output survives a Stop or a dropped connection, a keep-alive watchdog tells a long pause apart from a silent dead socket, interrupted actions are marked as such, and a Reconnect resumes the thread. Scrolling stays in the reader's hands: the view follows new output only while they are at the bottom and offers a Jump to latest button otherwise.",
+      'As an extension, it adds paged history: older REST pages load as the reader scrolls up and are merged by identity with the replayed stream, so no text is duplicated, and the row being read is anchored in place on every prepend. The project ships with 84 Vitest tests and was checked in the browser across all 17 recorded fixture threads.',
+    ],
+  },
+  {
+    slug: 'signalops',
+    title: 'SignalOps',
+    tagline: 'Turns noisy telemetry into evidence-backed software incident diagnoses with bounded, budgeted AI agents.',
+    images: ['/media/portfolio/signalops.png'],
+    deployedUrl: null,
+    repoUrl: 'https://github.com/dmytro-davydov-dev/signalOps',
+    origin: null,
+    tags: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'React', 'TypeScript', 'Apache Kafka', 'PostgreSQL', 'Redis', 'AI Agents', 'LLM', 'Grafana', 'Docker'],
+    description: [
+      'SignalOps turns noisy telemetry into evidence-backed software incident diagnoses. It ingests logs, trace summaries, and deployment events, detects incidents with deterministic time-window rules, and runs bounded, budgeted agent investigations that return either a validated diagnosis citing its evidence or an explicit "insufficient evidence" result.',
+      'The pipeline is built for reliability: FastAPI ingestion acknowledges a batch only after Kafka does, a normalizer scores data quality and resolves service identity before writing evidence to PostgreSQL, consumer receipts and a transactional outbox make every stage idempotent, and durable error and latency windows group related signals into a single correlated incident.',
+      'Investigations run as durable, checkpointed workflows — single-agent or a multi-agent specialist team — that use read-only, scope-bounded tools through a budgeted model gateway and survive a worker crash by resuming from their last checkpoint. The React incident workspace (pictured, next to the Grafana operations dashboard) shows the timeline, a temporal service-dependency graph, live agent progress over SSE, and the diagnosis with clickable evidence, uncertainty, and cost.',
+      'A replay-based evaluation lab injects faults and scores deterministic, single-agent, and multi-agent baselines against each other under equal constraints, with a regression gate. Release v0.1.0 completes all 12 roadmap phases on Docker Compose, with every architectural decision recorded as an ADR; by default a deterministic fake plays the model, and a Claude adapter is included.',
+    ],
+  },
+  {
     slug: 'ai-video-management-platform',
     title: 'AI Video Management Platform',
     tagline: 'Architecture-first reference platform for secure, event-driven computer-vision mission workflows.',
@@ -69,22 +101,6 @@ export const PORTFOLIO_PROJECTS = [
       'BLE tags and MQTT-native gateways report location and presence, and the platform turns that stream into occupancy analytics, configurable geofencing with entry/exit alerts, and site infrastructure management — scoped to one vertical at MVP (construction, healthcare, or education) with per-tenant isolation enforced end to end via a customerId claim on every request.',
       "The architecture is GCP-only and serverless-first: a React 19 + Vite SPA on Firebase Hosting talks to a Flask API on Cloud Run; gateways publish over MQTT to a single EMQX broker, whose Pub/Sub bridge feeds a Cloud Function that writes live state to Firestore and time-partitioned analytics to BigQuery; Terraform manages dev and prod as separate GCP projects through GitHub Actions CI/CD.",
       "It's under active MVP development — live dashboards, a reports section, self-service site management, and a Potree-powered 3D viewer for drone site captures are built out phase by phase, with each architectural decision recorded as an ADR alongside the code.",
-    ],
-  },
-  {
-    slug: 'streaming-agent-console',
-    title: 'Streaming Agent Console',
-    tagline: 'Streaming transcript UI for an AI agent: incremental Markdown, reasoning, tool actions, and nested sub-agents.',
-    images: ['/media/portfolio/streaming-agent-console.png'],
-    deployedUrl: 'https://streaming-agent-console.vercel.app',
-    repoUrl: 'https://github.com/dmytro-davydov-dev/streaming-agent-console',
-    origin: null,
-    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'SSE', 'AI Agents', 'Vitest', 'Vercel', 'Render'],
-    description: [
-      'Streaming Agent Console is a transcript UI for an AI agent console that renders protocol v2 server-sent event streams incrementally: Markdown messages, collapsible reasoning, grouped tool actions, sub-agents nested to any depth, and table, file, and chart artifacts.',
-      'Under the React views sits a framework-free, unit-tested core: a decoder that narrows payloads and isolates unknown ones as in-place placeholders, a pure reducer that handles streaming deltas, final-frame supersession, scope-collision-safe message identity, and child events that arrive before their parent, and selectors that build action groups and recursive sub-agent trees with cycle protection.',
-      "It is built for unreliable networks. Partial output survives a Stop or a dropped connection, a keep-alive watchdog tells a long pause apart from a silent dead socket, interrupted actions are marked as such, and a Reconnect resumes the thread. Scrolling stays in the reader's hands: the view follows new output only while they are at the bottom and offers a Jump to latest button otherwise.",
-      'As an extension, it adds paged history: older REST pages load as the reader scrolls up and are merged by identity with the replayed stream, so no text is duplicated, and the row being read is anchored in place on every prepend. The project ships with 84 Vitest tests and was checked in the browser across all 17 recorded fixture threads.',
     ],
   },
 ];
