@@ -71,4 +71,20 @@ export const PORTFOLIO_PROJECTS = [
       "It's under active MVP development — live dashboards, a reports section, self-service site management, and a Potree-powered 3D viewer for drone site captures are built out phase by phase, with each architectural decision recorded as an ADR alongside the code.",
     ],
   },
+  {
+    slug: 'streaming-agent-console',
+    title: 'Streaming Agent Console',
+    tagline: 'Streaming transcript UI for an AI agent: incremental Markdown, reasoning, tool actions, and nested sub-agents.',
+    images: ['/media/portfolio/streaming-agent-console.png'],
+    deployedUrl: 'https://streaming-agent-console.vercel.app',
+    repoUrl: 'https://github.com/dmytro-davydov-dev/streaming-agent-console',
+    origin: null,
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'SSE', 'AI Agents', 'Vitest', 'Vercel', 'Render'],
+    description: [
+      'Streaming Agent Console is a transcript UI for an AI agent console that renders protocol v2 server-sent event streams incrementally: Markdown messages, collapsible reasoning, grouped tool actions, sub-agents nested to any depth, and table, file, and chart artifacts.',
+      'Under the React views sits a framework-free, unit-tested core: a decoder that narrows payloads and isolates unknown ones as in-place placeholders, a pure reducer that handles streaming deltas, final-frame supersession, scope-collision-safe message identity, and child events that arrive before their parent, and selectors that build action groups and recursive sub-agent trees with cycle protection.',
+      "It is built for unreliable networks. Partial output survives a Stop or a dropped connection, a keep-alive watchdog tells a long pause apart from a silent dead socket, interrupted actions are marked as such, and a Reconnect resumes the thread. Scrolling stays in the reader's hands: the view follows new output only while they are at the bottom and offers a Jump to latest button otherwise.",
+      'As an extension, it adds paged history: older REST pages load as the reader scrolls up and are merged by identity with the replayed stream, so no text is duplicated, and the row being read is anchored in place on every prepend. The project ships with 84 Vitest tests and was checked in the browser across all 17 recorded fixture threads.',
+    ],
+  },
 ];
